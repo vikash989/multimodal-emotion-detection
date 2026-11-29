@@ -1,0 +1,153 @@
+{
+  "EEG Only (RF)": 81.83,
+  "Facial Only (MLP)": 75.17,
+  "Speech Only (GB)": 70.67,
+  "EEG + Facial": 88.83,
+  "EEG + Speech": 87.17,
+  "Facial + Speech": 89.33,
+  "Weighted Fusion": 96.17,
+  "Meta-Fusion (Stacking)": 98.83,
+  "dataset": {
+    "total_trials": 2400,
+    "train_trials": 1800,
+    "test_trials": 600,
+    "cv_folds": 5
+  },
+  "combination_benchmark": [
+    {
+      "group": "1 Modality",
+      "label": "EEG Only (RF)",
+      "accuracy": 81.83,
+      "cv_mean": 81.04,
+      "cv_std": 1.13
+    },
+    {
+      "group": "1 Modality",
+      "label": "Facial Only (MLP)",
+      "accuracy": 75.17,
+      "cv_mean": 73.46,
+      "cv_std": 2.18
+    },
+    {
+      "group": "1 Modality",
+      "label": "Speech Only (GB)",
+      "accuracy": 70.67,
+      "cv_mean": 71.46,
+      "cv_std": 1.94
+    },
+    {
+      "group": "2 Modalities",
+      "label": "EEG + Facial",
+      "accuracy": 88.83,
+      "cv_mean": 86.25,
+      "cv_std": 2.49
+    },
+    {
+      "group": "2 Modalities",
+      "label": "EEG + Speech",
+      "accuracy": 87.17,
+      "cv_mean": 88.58,
+      "cv_std": 1.64
+    },
+    {
+      "group": "2 Modalities",
+      "label": "Facial + Speech",
+      "accuracy": 89.33,
+      "cv_mean": 87.04,
+      "cv_std": 2.87
+    },
+    {
+      "group": "3 Modalities",
+      "label": "Weighted Fusion",
+      "accuracy": 96.17,
+      "cv_mean": 95.5,
+      "cv_std": 1.04
+    },
+    {
+      "group": "3 Modalities",
+      "label": "Meta-Fusion (Stacking)",
+      "accuracy": 98.83,
+      "cv_mean": 98.58,
+      "cv_std": 0.61
+    }
+  ],
+  "stress_tests": [
+    {
+      "scenario": "EEG Disconnected",
+      "failed_unimodal_acc": 14.67,
+      "weighted_fusion_acc": 87.83,
+      "meta_fusion_acc": 92.0
+    },
+    {
+      "scenario": "Camera Blackout",
+      "failed_unimodal_acc": 16.67,
+      "weighted_fusion_acc": 59.5,
+      "meta_fusion_acc": 63.17
+    },
+    {
+      "scenario": "Mic Muted",
+      "failed_unimodal_acc": 16.67,
+      "weighted_fusion_acc": 83.67,
+      "meta_fusion_acc": 88.0
+    }
+  ],
+  "latency_ms_per_sample": 89.38,
+  "confusion_matrix": [
+    [
+      100,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      100,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      100,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      94,
+      5
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      99
+    ]
+  ],
+  "emotions": [
+    "Happy",
+    "Sad",
+    "Angry",
+    "Fear",
+    "Relaxed",
+    "Neutral"
+  ]
+}
